@@ -16,6 +16,8 @@ ON p.id_producto = v.id_producto
 INNER JOIN categorias as cat 
 ON p.id_categoria = cat.id_categoria;
 
+-- Hallazgo: todos los clientes realizaron como mínimo una compra
+
 --Paso previo consultas 2 y 3: agregar productos y clientes sin ventas
 
 INSERT INTO clientes (id_cliente, nombre, email, ciudad, fecha_registro) 
@@ -36,6 +38,8 @@ LEFT JOIN ventas as v
 ON c.id_cliente = v.id_cliente
 where v.id_venta IS NULL;
 
+--Hallazgo: tenemos dos clientes registrados que aún no han realizado compras
+
 --Consulta 3 : Productos sin ventas (LEFT JOIN) 
 
 SELECT
@@ -45,6 +49,8 @@ FROM productos as p
 LEFT JOIN ventas as v
 ON p.id_producto = v.id_producto
 where v.id_venta IS NULL;
+
+--Hallazgo: El producto 'webcam HD' aún no ha sido vendido
 
 --Consulta 4 — Consolidado por canal (UNION ALL)
 SELECT
@@ -70,3 +76,5 @@ FROM (
 ) AS consolidado
 
 GROUP BY canal;
+
+--Hallazgo: todas las ventas registradas corresponden al primer semestre
